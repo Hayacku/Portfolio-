@@ -1,0 +1,221 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { motion } from "framer-motion";
+import { Award, Heart, Lightbulb, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export default function About() {
+  const skills = [
+    "Adobe Photoshop", "Adobe Illustrator", "Figma", "Adobe InDesign",
+    "After Effects", "Sketch", "InVision", "Procreate"
+  ];
+
+  const values = [
+    {
+      icon: Lightbulb,
+      title: "Créativité",
+      description: "Chaque projet est une opportunité d'explorer de nouvelles idées",
+      color: "#FFFF00"
+    },
+    {
+      icon: Heart,
+      title: "Passion",
+      description: "L'amour du design guide chacune de mes créations",
+      color: "#FF0080"
+    },
+    {
+      icon: Award,
+      title: "Excellence",
+      description: "La qualité et l'attention aux détails sont mes priorités",
+      color: "#00F0FF"
+    },
+    {
+      icon: Zap,
+      title: "Innovation",
+      description: "Toujours à la recherche de nouvelles approches",
+      color: "#39FF14"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-black py-12 px-6">
+      <div className="max-w-6xl mx-auto">
+        {/* Hero Section */}
+        <div className="grid md:grid-cols-2 gap-16 items-center mb-24">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+          >
+            <h1 className="text-6xl font-bold text-white mb-6">
+              À propos
+              <br />
+              <span className="bg-gradient-to-r from-[#FF0080] via-[#B026FF] to-[#00F0FF] bg-clip-text text-transparent">
+                de moi
+              </span>
+            </h1>
+            <p className="text-xl text-gray-300 mb-6 leading-relaxed">
+              Designer graphique avec plus de 5 ans d'expérience dans la création
+              d'identités visuelles fortes et d'expériences utilisateur mémorables.
+            </p>
+            <p className="text-lg text-gray-400 mb-8 leading-relaxed">
+              Ma mission est de transformer les idées en designs qui captivent,
+              inspirent et créent des connexions émotionnelles authentiques.
+              Chaque projet est une nouvelle aventure créative où je m'efforce
+              de dépasser les attentes.
+            </p>
+            <Link to={createPageUrl("Contact")}>
+              <Button 
+                size="lg" 
+                className="bg-gradient-to-r from-[#FF0080] to-[#B026FF] hover:from-[#B026FF] hover:to-[#00F0FF] px-8 py-6 shadow-[0_0_40px_rgba(255,0,128,0.5)]"
+              >
+                Travaillons ensemble
+              </Button>
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="relative"
+          >
+            <div 
+              className="aspect-square rounded-3xl overflow-hidden border-2 border-[#00F0FF]"
+              style={{
+                boxShadow: "0 0 60px rgba(0,240,255,0.5)"
+              }}
+            >
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80"
+                alt="Designer workspace"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-gradient-to-br from-[#FF0080] to-[#B026FF] rounded-3xl -z-10 blur-xl opacity-50" />
+            <div className="absolute -top-6 -left-6 w-32 h-32 bg-[#00F0FF] rounded-full -z-10 animate-float blur-xl opacity-50" />
+          </motion.div>
+        </div>
+
+        {/* Values */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-24"
+        >
+          <h2 className="text-4xl font-bold bg-gradient-to-r from-[#FF0080] to-[#00F0FF] bg-clip-text text-transparent text-center mb-16">
+            Mes valeurs
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {values.map((value, index) => (
+              <motion.div
+                key={value.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{ y: -10, scale: 1.05 }}
+                className="text-center bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-white/20 transition-all"
+              >
+                <div 
+                  className="w-20 h-20 mx-auto mb-6 rounded-2xl flex items-center justify-center"
+                  style={{
+                    backgroundColor: `${value.color}20`,
+                    boxShadow: `0 0 30px ${value.color}40`
+                  }}
+                >
+                  <value.icon className="w-10 h-10" style={{ color: value.color }} />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-3">
+                  {value.title}
+                </h3>
+                <p className="text-gray-400">{value.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Skills */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-24"
+        >
+          <h2 className="text-4xl font-bold bg-gradient-to-r from-[#39FF14] to-[#FFFF00] bg-clip-text text-transparent text-center mb-16">
+            Compétences & Outils
+          </h2>
+          <div className="flex flex-wrap justify-center gap-4">
+            {skills.map((skill, index) => {
+              const colors = ["#FF0080", "#00F0FF", "#B026FF", "#39FF14", "#FF6600", "#FFFF00"];
+              const color = colors[index % colors.length];
+              return (
+                <motion.span
+                  key={skill}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05 }}
+                  whileHover={{ scale: 1.1, y: -5 }}
+                  className="px-6 py-3 rounded-full text-lg font-medium border cursor-default"
+                  style={{
+                    color: color,
+                    backgroundColor: `${color}15`,
+                    borderColor: `${color}50`,
+                    boxShadow: `0 0 20px ${color}40`
+                  }}
+                >
+                  {skill}
+                </motion.span>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {/* Process */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="bg-white/5 backdrop-blur-sm rounded-3xl p-12 border border-white/10"
+        >
+          <h2 className="text-4xl font-bold bg-gradient-to-r from-[#B026FF] to-[#FF0080] bg-clip-text text-transparent text-center mb-12">
+            Mon processus
+          </h2>
+          <div className="grid md:grid-cols-4 gap-8">
+            {[
+              { step: "01", title: "Découverte", desc: "Comprendre vos besoins et objectifs", color: "#FF0080" },
+              { step: "02", title: "Création", desc: "Développer des concepts créatifs", color: "#00F0FF" },
+              { step: "03", title: "Raffinement", desc: "Perfectionner chaque détail", color: "#B026FF" },
+              { step: "04", title: "Livraison", desc: "Finaliser et livrer le projet", color: "#39FF14" }
+            ].map((item, index) => (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{ scale: 1.05 }}
+                className="text-center bg-white/5 rounded-2xl p-6 border border-white/10"
+              >
+                <div 
+                  className="text-6xl font-bold mb-4"
+                  style={{
+                    color: item.color,
+                    textShadow: `0 0 30px ${item.color}80`
+                  }}
+                >
+                  {item.step}
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-gray-400">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}

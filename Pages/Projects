@@ -1,0 +1,161 @@
+import React, { useState } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
+
+export default function Projects() {
+  const [selectedCategory, setSelectedCategory] = useState("Tous");
+
+  const { data: projects = [], isLoading } = useQuery({
+    queryKey: ['projects'],
+    queryFn: () => base44.entities.Project.list('-order'),
+  });
+
+  const categories = ["Tous", "Branding", "UI/UX", "Illustration", "Print", "Motion", "Web Design"];
+  
+  const categoryColors = {
+    "Tous": "#FFFFFF",
+    "Branding": "#FF0080",
+    "UI/UX": "#00F0FF",
+    "Illustration": "#B026FF",
+    "Print": "#39FF14",
+    "Motion": "#FF6600",
+    "Web Design": "#FFFF00"
+  };
+
+  const filteredProjects = selectedCategory === "Tous"
+    ? projects
+    : projects.filter(p => p.category === selectedCategory);
+
+  return (
+    <div className="min-h-screen bg-black py-12 px-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-16"
+        >
+          <h1 className="text-6xl font-bold bg-gradient-to-r from-[#FF0080] via-[#00F0FF] to-[#39FF14] bg-clip-text text-transparent mb-4">
+            Mes Projets
+          </h1>
+          <p className="text-xl text-gray-400">
+            Une sélection de mes créations récentes
+          </p>
+        </motion.div>
+
+        {/* Category Filter */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="flex flex-wrap justify-center gap-3 mb-16"
+        >
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              className={`px-6 py-3 rounded-full font-medium transition-all ${
+                selectedCategory === category
+                  ? "text-black scale-105"
+                  : "bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10"
+              }`}
+              style={selectedCategory === category ? {
+                background: `linear-gradient(135deg, ${categoryColors[category]}, ${categoryColors[category]}dd)`,
+                boxShadow: `0 0 30px ${categoryColors[category]}80`
+              } : {}}
+            >
+              {category}
+            </button>
+          ))}
+        </motion.div>
+
+        {/* Projects Grid */}
+        {isLoading ? (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="space-y-4">
+                <Skeleton className="w-full h-80 rounded-2xl bg-white/5" />
+                <Skeleton className="h-6 w-3/4 bg-white/5" />
+                <Skeleton className="h-4 w-1/2 bg-white/5" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedCategory}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+            >
+              {filteredProjects.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ y: -10 }}
+                >
+                  <Link to={`${createPageUrl("ProjectDetail")}?id=${project.id}`}>
+                    <div className="group relative overflow-hidden rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-[#FF0080] transition-all">
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <img
+                          src={project.cover_image || "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"}
+                          alt={project.title}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                      </div>
+                      
+                      <div className="p-6">
+                        <div className="flex items-center justify-between mb-3">
+                          <span 
+                            className="text-sm font-bold px-3 py-1 rounded-full"
+                            style={{
+                              color: categoryColors[project.category] || "#FF0080",
+                              backgroundColor: `${categoryColors[project.category] || "#FF0080"}20`,
+                              boxShadow: `0 0 15px ${categoryColors[project.category] || "#FF0080"}40`
+                            }}
+                          >
+                            {project.category}
+                          </span>
+                          <span className="text-sm text-gray-500">{project.year}</span>
+                        </div>
+                        <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-[#FF0080] transition-colors">
+                          {project.title}
+                        </h3>
+                        <p className="text-gray-400 mb-4 line-clamp-2">
+                          {project.description}
+                        </p>
+                        <div className="flex items-center text-[#00F0FF] group-hover:text-[#39FF14] transition-colors font-medium">
+                          Voir le projet
+                          <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" />
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        )}
+
+        {filteredProjects.length === 0 && !isLoading && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center py-24"
+          >
+            <p className="text-2xl text-gray-500">Aucun projet dans cette catégorie</p>
+          </motion.div>
+        )}
+      </div>
+    </div>
+  );
+}

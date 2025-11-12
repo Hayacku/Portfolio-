@@ -1,0 +1,70 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Titre du projet"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Branding",
+        "UI/UX",
+        "Illustration",
+        "Print",
+        "Motion",
+        "Web Design"
+      ],
+      "description": "Cat\u00e9gorie du projet"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description courte du projet"
+    },
+    "full_description": {
+      "type": "string",
+      "description": "Description compl\u00e8te du projet"
+    },
+    "client": {
+      "type": "string",
+      "description": "Nom du client"
+    },
+    "year": {
+      "type": "string",
+      "description": "Ann\u00e9e de r\u00e9alisation"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "Image de couverture"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Galerie d'images du projet"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags du projet"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Projet mis en avant"
+    },
+    "order": {
+      "type": "number",
+      "description": "Ordre d'affichage"
+    }
+  },
+  "required": [
+    "title",
+    "category",
+    "cover_image"
+  ]
+}
